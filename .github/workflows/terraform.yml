@@ -1,0 +1,65 @@
+name: Deploy (04-live-demo)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - terraform/examples/04-live-demo/**
+      - terraform/modules/**
+      - .github/workflows/terraform.yml
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  ARM_USE_OIDC: "true"
+  ARM_USE_AZUREAD: "true"
+  ARM_CLIENT_ID: ${{ vars.ARM_CLIENT_ID }}
+  ARM_TENANT_ID: ${{ vars.ARM_TENANT_ID }}
+  ARM_SUBSCRIPTION_ID: ${{ vars.ARM_SUBSCRIPTION_ID }}
+  GITHUB_TOKEN: ${{ secrets.TF_GITHUB_PAT }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    environment: infra-production
+    defaults:
+      run:
+        shell: bash
+        working-directory: terraform/examples/04-live-demo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - name: Terraform plan (04-live-demo)
+        run: |
+          set -euo pipefail
+          terraform init -input=false
+          terraform plan -input=false -no-color -out=tfplan
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tfplan
+          path: terraform/examples/04-live-demo/tfplan
+          retention-days: 1
+
+  apply:
+    needs: plan
+    runs-on: ubuntu-latest
+    environment: infra-production
+    defaults:
+      run:
+        shell: bash
+        working-directory: terraform/examples/04-live-demo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - uses: actions/download-artifact@v4
+        with:
+          name: tfplan
+          path: terraform/examples/04-live-demo
+      - name: Terraform apply (04-live-demo)
+        run: |
+          set -euo pipefail
+          terraform init -input=false
+          terraform apply -input=false -auto-approve tfplan

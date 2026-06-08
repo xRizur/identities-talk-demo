@@ -1,0 +1,33 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+crash.log
+crash.*.log
+.terraform.lock.hcl
+*.tfvars
+!*.tfvars.example
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Local/demo-only AKS bootstrap — prerequisites for the talk, not for the repo
+terraform/examples/00-demo-cluster/
+
+# Python (for build_deck.py)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Playwright MCP scratch (snapshots/logs from screenshot capture)
+.playwright-mcp/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

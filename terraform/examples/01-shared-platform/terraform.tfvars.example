@@ -1,0 +1,12 @@
+github_org         = "xRizr"
+template_repo_name = "azure-identity-app-template"
+
+# Content of the shared demo blob (every project's pod reads it).
+# demo_blob_content = "Hello Kraków — this came from Azure Storage, fetched with no secret."
+
+# Optional overrides (defaults are fine for the demo):
+# envoy_gateway_chart_version      = "v1.2.6"
+# envoy_gateway_namespace          = "envoy-gateway-system"
+# gateway_listener_hostname_suffix = "*.nip.io"
+# envoy_lb_wait_seconds            = "90s"
+# template_repo_visibility         = "public"
