@@ -1,7 +1,13 @@
 name: Deploy (04-live-demo)
+run-name: ${{ inputs.destroy && 'Destroy' || 'Deploy' }} (04-live-demo)
 
 on:
   workflow_dispatch:
+    inputs:
+      destroy:
+        description: "Destroy instead of apply (tears down 04-live-demo)"
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:
@@ -36,7 +42,7 @@ jobs:
         run: |
           set -euo pipefail
           terraform init -input=false
-          terraform plan -input=false -no-color -out=tfplan
+          terraform plan -input=false -no-color -var-file=terraform.default.tfvars ${{ inputs.destroy && '-destroy' || '' }} -out=tfplan
       - uses: actions/upload-artifact@v4
         with:
           name: tfplan

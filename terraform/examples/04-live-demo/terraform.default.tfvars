@@ -10,5 +10,8 @@ environment_reviewer_teams = ["platform-reviewers"]
 #   demo-live = {}
 #   payments  = { image_tag = "2.65.0" }
 projects = {
-  demo-pre = {}
+  demo-pre = {
+    image_repository = "mcr.microsoft.com/azure-cli"
+    image_tag        = "2.65.0"
+  }
 }
