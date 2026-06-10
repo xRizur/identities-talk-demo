@@ -43,6 +43,9 @@ jobs:
           set -euo pipefail
           terraform init -input=false
           terraform plan -input=false -no-color -var-file=terraform.default.tfvars ${{ inputs.destroy && '-destroy' || '' }} -out=tfplan
+      - name: Terraform Print plan
+        run: |
+          terraform show tfplan
       - uses: actions/upload-artifact@v4
         with:
           name: tfplan
